@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.22"]
+build-backend = "hatchling.build"
+
+[project]
+name = "milky-markdown"
+version = "0.1.0"
+description = "Visual Markdown Standardization CLI (pure terminal, Rich-powered, Windows-first) with markdownlint-cli2 integration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "milkyMarkdown Team" }]
+keywords = [
+    "markdown",
+    "cli",
+    "rich",
+    "terminal-ui",
+    "linter",
+    "markdownlint",
+    "windows",
+    "visual-cli",
+    "tui",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+
+# Core runtime deps used in the current implementation
+dependencies = ["rich>=13.7"]
+
+# Optional extras you may enable later (kept here for forward-compat)
+[project.optional-dependencies]
+interactive = ["prompt-toolkit>=3.0"]          # for a future command palette (Ctrl+P)
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+# CLI entry point: `milky`
+[project.scripts]
+milky = "milky.__main__:main"
+
+[project.urls]
+Homepage = "https://example.com/milky-markdown"      # set your repo URL
+Repository = "https://example.com/milky-markdown"    # set your repo URL
+Issues = "https://example.com/milky-markdown/issues"
+
+# ---- Hatch build config for src/ layout ----
+[tool.hatch.build.targets.wheel]
+packages = ["src/milky"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/milky/**", "README.md", "pyproject.toml"]
+
+# ---- (Optional) lint/type tooling presets you can expand later ----
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
